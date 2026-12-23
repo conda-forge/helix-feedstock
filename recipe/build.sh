@@ -32,6 +32,12 @@ rm -rf runtime/grammars/*.dSYM
 # copy runtime files
 cp -r runtime "$HELIX_LIBEXEC"
 
+# install shell completions
+mkdir -p "$PREFIX"/share/{bash-completion/completions,zsh/site-functions,fish/vendor_completions.d}
+cp contrib/completion/hx.bash "$PREFIX"/share/bash-completion/completions/hx
+cp contrib/completion/hx.zsh "$PREFIX"/share/zsh/site-functions/_hx
+cp contrib/completion/hx.fish "$PREFIX"/share/fish/vendor_completions.d/hx.fish
+
 # Tell `pixi global` to not set CONDA_PREFIX during activation
 # https://pixi.sh/dev/global_tools/introduction/#opt-out-of-conda_prefix
 mkdir -p "${PREFIX}/etc/pixi/hx"
