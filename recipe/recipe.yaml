@@ -15,7 +15,7 @@ source:
     - headerpad.patch
 
 build:
-  number: 2
+  number: 3
   skip: win
 
 requirements:
@@ -29,6 +29,11 @@ tests:
   - script:
       - hx --health
       - hx --health | grep -qv "Runtime directory does not exist"
+  - package_contents:
+      files:
+        - share/bash-completion/completions/hx
+        - share/zsh/site-functions/_hx
+        - share/fish/vendor_completions.d/hx.fish
 
 about:
   summary: A post-modern modal text editor
